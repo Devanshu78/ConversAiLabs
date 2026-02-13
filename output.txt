@@ -1,0 +1,30 @@
+1)
+
+curl -X POST http://localhost:3000/auth/login \
+-H "Content-Type: application/json" \
+-d '{"email":"your_email@example.com","password":"password123"}'
+
+
+[OTP] Session ykz7ig generated with OTP 400467
+
+
+2)
+
+curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp \
+-H "Content-Type: application/json" \
+-d '{"loginSessionId":"ykz7ig","otp": 400467}'
+
+
+{"message":"OTP verified","sessionId":"ykz7ig"}
+
+
+3)
+curl -b cookies.txt -X POST http://localhost:3000/auth/token
+
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InlvdXJfZW1haWxAZXhhbXBsZS5jb20iLCJzZXNzaW9uSWQiOiJ5a3o3aWciLCJpYXQiOjE3NzA5NzIwMzEsImV4cCI6MTc3MDk3MjkzMX0._ag8sVO4XdYKuKrQe2l-GNfvxvBzkYNfU7LvpijVzG8","expires_in":900}
+
+4) 
+curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InlvdXJfZW1haWxAZXhhbXBsZS5jb20iLCJzZXNzaW9uSWQiOiJ5a3o3aWciLCJpYXQiOjE3NzA5NzIwMzEsImV4cCI6MTc3MDk3MjkzMX0._ag8sVO4XdYKuKrQe2l-GNfvxvBzkYNfU7LvpijVzG8" \
+http://localhost:3000/protected
+
+{"message":"Access granted","user":{"email":"your_email@example.com","sessionId":"ykz7ig","iat":1770972031,"exp":1770972931},"success_flag":"FLAG-eW91cl9lbWFpbEBleGFtcGxlLmNvbV9DT01QTEVURURfQVNTSUdOTUVOVA=="}
